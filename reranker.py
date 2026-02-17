@@ -7,7 +7,7 @@ when the cross-encoder model is unavailable.
 """
 
 import logging
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any, Tuple, Optional
 import re
 from collections import Counter
 
@@ -57,7 +57,7 @@ class ChunkReranker:
     # ------------------------------------------------------------------ #
 
     def rerank(self, query: str, chunks: List[str],
-               metadatas: List[Dict[str, Any]] | None = None) -> Dict[str, Any]:
+               metadatas: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
         """
         Re-rank a list of chunks against the query.
 

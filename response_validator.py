@@ -44,7 +44,7 @@ class ResponseValidator:
     # ------------------------------------------------------------------ #
 
     def validate(self, answer: str, context_chunks: List[str],
-                 sources: List[str] | None = None,
+                 sources: Optional[List[str]] = None,
                  query: str = "") -> Dict[str, Any]:
         """
         Validate and post-process the LLM answer.
@@ -177,7 +177,7 @@ class ResponseValidator:
         return citations
 
     def _fallback_result(self, flags: List[str],
-                         sources: List[str] | None = None,
+                         sources: Optional[List[str]] = None,
                          grounding_score: float = 0.0) -> Dict[str, Any]:
         """Return a standard fallback result."""
         return {
